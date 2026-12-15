@@ -20,7 +20,7 @@ def extract_markdown(raw_dir: str) -> Iterator[Document]:
         logger.warning(f"Directory {raw_dir} does not exist. Please create it and add files.")
         return
 
-    supported_extensions = ('.pdf', '.docx', '.pptx', '.xlsx', '.html', '.md', '.csv')
+    supported_extensions = ('.pdf', '.docx', '.doc', '.pptx', '.xlsx', '.html', '.md', '.csv')
     docs_yielded = 0
 
     for root, _, files in os.walk(base_path):
