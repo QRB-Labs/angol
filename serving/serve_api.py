@@ -47,8 +47,19 @@ app = FastAPI()
 #httpx_logger.setLevel(logging.DEBUG)
 logger = logging.getLogger(__name__)
 
+
+class SingleSystemOpenAILike(OpenAILike):
+    """Qwen3.5+ chat templates reject any system message that isn't first; merge them."""
+    def _extend_messages(self, messages):
+        messages = super()._extend_messages(messages)
+        system = [m.content for m in messages if m.role == MessageRole.SYSTEM and m.content]
+        others = [m for m in messages if m.role != MessageRole.SYSTEM]
+        if not system:
+            return others
+        return [ChatMessage(role=MessageRole.SYSTEM, content="\n\n".join(system)), *others]
+
 # 1. The Generation LLM
-generation_llm = OpenAILike(
+generation_llm = SingleSystemOpenAILike(
     api_base="http://localhost:8000/v1",
     api_key=os.getenv("OPENAI_API_KEY", "fake-key"),
     model=os.getenv("GENERATION_MODEL"),
