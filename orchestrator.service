@@ -7,7 +7,7 @@ Requires=docker.service
 Type=simple
 User=YOUR_LINUX_USERNAME
 WorkingDirectory=/path/to/your/project
-ExecStart=/bin/bash /path/to/your/project/orchestrator.sh
+ExecStart=/bin/bash  /path/to/your/project/orchestrator.sh
 Restart=on-failure
 RestartSec=10
 Environment=PATH=/usr/bin:/usr/local/bin

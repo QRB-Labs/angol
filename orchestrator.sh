@@ -48,7 +48,7 @@ if [ -n "$(find "$RAW_DIR" -type f -print -quit)" ]; then
 	-p 8000:8000 \
 	-v ~/.cache/huggingface:/root/.cache/huggingface \
 	--ipc=host \
-	vllm/vllm-openai:latest \
+	vllm/vllm-openai:v0.33.0 \
 	--model ${INGESTION_MODEL} \
 	--max-model-len 8192 \
 	--gpu-memory-utilization 0.50
@@ -90,10 +90,12 @@ else
 	-p 8000:8000 \
 	-v ~/.cache/huggingface:/root/.cache/huggingface \
 	--ipc=host \
-	vllm/vllm-openai:latest \
+	vllm/vllm-openai:v0.33.0 \
 	--model ${GENERATION_MODEL} \
 	--max-model-len ${GENERATION_MODEL_MAX_LEN} \
-	--gpu-memory-utilization 0.80 \
+	--gpu-memory-utilization 0.50 \
+	--language-model-only \
+	--speculative-config "${SPEC_CONFIG}" \
 	$GENERATION_EXTRA_FLAGS
 
     wait_for_vllm
